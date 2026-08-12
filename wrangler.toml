@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────────────────────────────
+# Cloudflare Workers config — status page
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+# ─────────────────────────────────────────────────────────────────────
+
+name = "status-page"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ── KV namespace for probe history & incidents ───────────────────────
+# Create it once (prints an id you paste below):
+#   npx wrangler kv namespace create STATUS_PAGE_KV
+# The page still works without KV (history is in-memory), but uptime
+# history/incidents need it. Uncomment after creating the namespace.
+#
+# [[kv_namespaces]]
+# binding = "STATUS_PAGE_KV"
+# id = "PASTE_THE_GENERATED_ID_HERE"
+
+# ── Cron trigger: probes every 5 minutes to build history ────────────
+[triggers]
+crons = ["*/5 * * * *"]
+
+# ── Optional: serve on your own subdomain (domain must be in your
+#    Cloudflare account). Uncomment + adjust, then `wrangler deploy`.
+#
+# [[routes]]
+# pattern = "status.example.com"
+# custom_domain = true
+
+# ── Optional: override page title/description from config.ts ─────────
+# [vars]
+# TITLE = "Faedyl Status"

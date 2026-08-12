@@ -1,0 +1,22 @@
+{
+  "name": "faedyl-status-page",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted status page running on Cloudflare Workers (no external services).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "kv:create": "wrangler kv namespace create STATUS_PAGE_KV",
+    "types": "wrangler types",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260804.1",
+    "typescript": "^5.5.4",
+    "wrangler": "^4.121.0"
+  },
+  "allowScripts": {
+    "workerd@1.20260804.1": true
+  }
+}
