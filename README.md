@@ -8,6 +8,8 @@ abandoned and breaks with modern Wrangler (v3/v4) — old config syntax,
 removed KV binding types, incompatible module format. This project uses
 current Wrangler v4 config and zero runtime dependencies.
 
+![Screenshot of the status page](assets/screenshot.png)
+
 ## Features
 
 - 🌐 Monitors any number of HTTP(S) endpoints (status codes, latency,
